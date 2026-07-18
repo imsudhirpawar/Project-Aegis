@@ -1,0 +1,11 @@
+{
+  "name": "project-aegis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "scripts": {},
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}
