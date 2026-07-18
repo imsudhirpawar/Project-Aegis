@@ -67,6 +67,8 @@ importers:
         specifier: workspace:*
         version: link:../shared
 
+  packages/knowledge-registry: {}
+
   packages/shared: {}
 
 packages:
