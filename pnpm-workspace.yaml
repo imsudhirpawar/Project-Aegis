@@ -2,3 +2,5 @@ packages:
   - packages/*
   - experts/*
   - apps/*
+allowBuilds:
+  esbuild: false
