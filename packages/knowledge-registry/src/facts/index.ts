@@ -1,3 +1,7 @@
-import type { FactDefinition } from "../types";
+export * from "./market";
 
-export const Facts: FactDefinition[] = [];
+import { MarketFacts } from "./market";
+
+export const Facts = [
+  ...MarketFacts
+];
