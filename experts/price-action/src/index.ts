@@ -7,3 +7,6 @@ export * from "./detectors/bos-types";
 
 export * from "./detectors/choch-detector";
 export * from "./detectors/choch-types";
+
+export * from "./detectors/trend-detector";
+export * from "./detectors/trend-types";
