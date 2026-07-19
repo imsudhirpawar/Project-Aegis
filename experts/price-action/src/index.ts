@@ -10,3 +10,6 @@ export * from "./detectors/choch-types";
 
 export * from "./detectors/trend-detector";
 export * from "./detectors/trend-types";
+
+export * from "./detectors/liquidity-detector";
+export * from "./detectors/liquidity-types";
