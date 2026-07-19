@@ -63,6 +63,8 @@ importers:
 
   packages/event-bus: {}
 
+  packages/knowledge-graph: {}
+
   packages/knowledge-registry: {}
 
   packages/shared: {}
