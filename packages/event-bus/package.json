@@ -1,6 +1,6 @@
 {
   "name": "@aegis/event-bus",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "main": "./dist/index.js",
@@ -13,9 +13,6 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "dev": "tsx examples/basic.ts"
-  },
-  "dependencies": {
-    "@aegis/shared": "workspace:*"
+    "clean": "rm -rf dist"
   }
 }

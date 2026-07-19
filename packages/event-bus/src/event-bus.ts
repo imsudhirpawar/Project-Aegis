@@ -1,31 +1,55 @@
-import type { Fact } from '@aegis/shared';
-import { FactType } from '@aegis/shared';
+import type { Event, EventHandler, IEventBus } from "./types";
 
-export type FactHandler = (fact: Fact) => void;
+export class EventBus implements IEventBus {
+  private readonly handlers = new Map<string, Set<EventHandler>>();
 
-export class EventBus {
-  private readonly handlers = new Map<FactType, FactHandler[]>();
-
-  subscribe(type: FactType, handler: FactHandler): void {
-    const handlers = this.handlers.get(type);
-
-    if (handlers) {
-      handlers.push(handler);
-      return;
-    }
-
-    this.handlers.set(type, [handler]);
-  }
-
-  publish(fact: Fact): void {
-    const handlers = this.handlers.get(fact.metadata.type);
+  publish<T>(event: Event<T>): void {
+    const handlers = this.handlers.get(event.name);
 
     if (!handlers) {
       return;
     }
 
     for (const handler of handlers) {
-      handler(fact);
+      handler(event);
     }
+  }
+
+  subscribe<T>(
+    eventName: string,
+    handler: EventHandler<T>
+  ): () => void {
+    let handlers = this.handlers.get(eventName);
+
+    if (!handlers) {
+      handlers = new Set<EventHandler>();
+      this.handlers.set(eventName, handlers);
+    }
+
+    handlers.add(handler as EventHandler);
+
+    return () => {
+      handlers?.delete(handler as EventHandler);
+
+      if (handlers && handlers.size === 0) {
+        this.handlers.delete(eventName);
+      }
+    };
+  }
+
+  once<T>(
+    eventName: string,
+    handler: EventHandler<T>
+  ): () => void {
+    const unsubscribe = this.subscribe(eventName, (event) => {
+      unsubscribe();
+      handler(event as Event<T>);
+    });
+
+    return unsubscribe;
+  }
+
+  clear(): void {
+    this.handlers.clear();
   }
 }
