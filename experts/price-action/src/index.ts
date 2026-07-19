@@ -1,3 +1,9 @@
 export * from "./price-action-expert";
 export * from "./detectors/swing-detector";
 export * from "./detectors/swing-types";
+
+export * from "./detectors/bos-detector";
+export * from "./detectors/bos-types";
+
+export * from "./detectors/choch-detector";
+export * from "./detectors/choch-types";
