@@ -70,6 +70,12 @@ importers:
         specifier: workspace:*
         version: link:../knowledge-graph
 
+  packages/decision-engine:
+    dependencies:
+      '@aegis/expert-sdk':
+        specifier: workspace:*
+        version: link:../expert-sdk
+
   packages/event-bus: {}
 
   packages/expert-sdk: {}
