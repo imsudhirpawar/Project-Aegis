@@ -22,3 +22,6 @@ export * from "./detectors/order-block-types";
 
 export * from "./detectors/premium-discount-detector";
 export * from "./detectors/premium-discount-types";
+
+export * from "./confluence-engine";
+export * from "./confluence-types";
