@@ -13,3 +13,6 @@ export * from "./detectors/trend-types";
 
 export * from "./detectors/liquidity-detector";
 export * from "./detectors/liquidity-types";
+
+export * from "./detectors/fvg-detector";
+export * from "./detectors/fvg-types";
