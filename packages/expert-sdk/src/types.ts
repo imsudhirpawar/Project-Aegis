@@ -1,5 +1,8 @@
+import type { Candle } from "@aegis/candle-engine";
+
 export interface ExpertContext {
   timestamp: number;
+  candles: Candle[];
 }
 
 export interface ExpertSignal<T = unknown> {
