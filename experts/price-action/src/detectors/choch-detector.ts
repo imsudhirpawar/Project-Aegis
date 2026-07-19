@@ -2,7 +2,9 @@ import type { BOSEvent } from "./bos-types";
 import type { CHoCHEvent } from "./choch-types";
 
 export class CHoCHDetector {
+
   detect(events: BOSEvent[]): CHoCHEvent[] {
+
     const result: CHoCHEvent[] = [];
 
     if (events.length < 2) {
@@ -10,36 +12,42 @@ export class CHoCHDetector {
     }
 
     let trend: "UP" | "DOWN" =
-      events[0].type === "BULLISH" ? "UP" : "DOWN";
+      events[0].type === "BULLISH"
+        ? "UP"
+        : "DOWN";
+
+    let lastChochTrend = trend;
 
     for (let i = 1; i < events.length; i++) {
+
       const event = events[i];
 
-      if (trend === "UP" && event.type === "BEARISH") {
+      const nextTrend =
+        event.type === "BULLISH"
+          ? "UP"
+          : "DOWN";
+
+      if (
+        nextTrend !== trend &&
+        nextTrend !== lastChochTrend
+      ) {
+
         result.push({
-          type: "BEARISH",
+          type: event.type,
           trigger: event,
-          previousTrend: "UP",
+          previousTrend: trend,
           candleIndex: event.candleIndex,
-          timestamp: event.timestamp
+          timestamp: event.timestamp,
+          confirmed: true
         });
 
-        trend = "DOWN";
+        lastChochTrend = nextTrend;
+        trend = nextTrend;
       }
 
-      if (trend === "DOWN" && event.type === "BULLISH") {
-        result.push({
-          type: "BULLISH",
-          trigger: event,
-          previousTrend: "DOWN",
-          candleIndex: event.candleIndex,
-          timestamp: event.timestamp
-        });
-
-        trend = "UP";
-      }
     }
 
     return result;
   }
+
 }
