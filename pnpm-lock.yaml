@@ -61,6 +61,15 @@ importers:
         specifier: ^8.1.1
         version: 8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)
 
+  experts/price-action:
+    dependencies:
+      '@aegis/expert-sdk':
+        specifier: workspace:*
+        version: link:../../packages/expert-sdk
+      '@aegis/knowledge-graph':
+        specifier: workspace:*
+        version: link:../../packages/knowledge-graph
+
   packages/data-fusion:
     dependencies:
       '@aegis/event-bus':
