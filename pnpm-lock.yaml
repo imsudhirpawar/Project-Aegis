@@ -72,6 +72,8 @@ importers:
 
   packages/event-bus: {}
 
+  packages/expert-sdk: {}
+
   packages/knowledge-graph: {}
 
   packages/knowledge-registry: {}
