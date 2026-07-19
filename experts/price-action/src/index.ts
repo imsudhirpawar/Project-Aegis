@@ -19,3 +19,6 @@ export * from "./detectors/fvg-types";
 
 export * from "./detectors/order-block-detector";
 export * from "./detectors/order-block-types";
+
+export * from "./detectors/premium-discount-detector";
+export * from "./detectors/premium-discount-types";
