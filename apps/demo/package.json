@@ -1,0 +1,19 @@
+{
+  "name": "@aegis/demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@aegis/event-bus": "workspace:*",
+    "@aegis/knowledge-graph": "workspace:*",
+    "@aegis/data-fusion": "workspace:*",
+    "@aegis/expert-sdk": "workspace:*",
+    "@aegis/decision-engine": "workspace:*",
+    "@aegis/price-action": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.5"
+  }
+}
